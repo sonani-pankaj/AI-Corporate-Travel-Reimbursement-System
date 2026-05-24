@@ -1,0 +1,19 @@
+body {
+  background: #f5f7fb;
+}
+
+.auth-bg {
+  background: linear-gradient(180deg, #f8fbff 0%, #e8f0ff 100%);
+  min-height: 100vh;
+}
+
+.output-box {
+  background: #0b1220;
+  color: #f0f4ff;
+  border-radius: 0.5rem;
+  min-height: 9rem;
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+}

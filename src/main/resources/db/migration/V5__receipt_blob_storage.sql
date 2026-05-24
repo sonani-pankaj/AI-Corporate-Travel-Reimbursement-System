@@ -1,0 +1,2 @@
+ALTER TABLE receipts
+ADD COLUMN IF NOT EXISTS content_data BYTEA;

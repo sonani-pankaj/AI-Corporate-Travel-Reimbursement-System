@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Receipts</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body data-required-roles="EMPLOYEE,MANAGER,FINANCE_ADMIN,SYSTEM_ADMIN">
+<div th:replace="~{fragments :: topNav('upload')}"></div>
+<main class="container py-4">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <h1 class="h4">Upload Receipts</h1>
+      <p class="text-muted">Attach PDF/JPG/PNG files. Mobile photo capture is supported by file input.</p>
+      <form id="uploadReceiptsForm" class="row g-3" enctype="multipart/form-data">
+        <div class="col-md-6">
+          <label class="form-label" for="reimbursementId">Reimbursement ID</label>
+          <select class="form-select" id="reimbursementId" required>
+            <option value="">Loading reimbursements...</option>
+          </select>
+          <div id="uploadTravelContext" class="form-text">Select a reimbursement to link receipts with your trip.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="receiptFiles">Files</label>
+          <input class="form-control" id="receiptFiles" type="file" accept=".pdf,image/png,image/jpeg" capture="environment" multiple required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="receiptDate">Receipt Date</label>
+          <input class="form-control" id="receiptDate" type="date" required>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit">Upload</button>
+        </div>
+      </form>
+      <div id="uploadMessage" class="alert mt-3 d-none" role="alert"></div>
+      <div class="mt-4">
+        <h2 class="h6">Selected Files</h2>
+        <ul id="filePreview" class="list-group"></ul>
+      </div>
+      <div class="mt-4">
+        <h2 class="h6">Uploaded Receipts</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>File</th>
+                <th>Receipt Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="uploadedReceiptsTableBody">
+              <tr><td colspan="4" class="text-muted">Select a reimbursement to view uploaded receipts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>

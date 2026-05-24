@@ -1,0 +1,10 @@
+.git
+.github
+.gradle
+.vscode
+build
+out
+**/*.log
+uploads
+.env
+.env.*

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fragments</title>
+</head>
+<body>
+<nav th:fragment="topNav(activePage)" class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/employee/dashboard">Travel Reimbursements</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="appNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item" id="navEmployee"><a class="nav-link" th:classappend="${activePage == 'employee'} ? 'active'" href="/employee/dashboard">Employee</a></li>
+        <li class="nav-item" id="navSubmit"><a class="nav-link" th:classappend="${activePage == 'submit'} ? 'active'" href="/employee/submit">Submit</a></li>
+        <li class="nav-item" id="navManager"><a class="nav-link" th:classappend="${activePage == 'manager'} ? 'active'" href="/manager/review">Manager Approval</a></li>
+        <li class="nav-item" id="navFinance"><a class="nav-link" th:classappend="${activePage == 'finance'} ? 'active'" href="/finance/dashboard">Finance Approval</a></li>
+        <li class="nav-item" id="navAi"><a class="nav-link" th:classappend="${activePage == 'ai'} ? 'active'" href="/ai/summary-panel">AI Panel</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <div class="text-white small fw-semibold">Welcome, <span id="welcomeUser" th:text="${userEmail}">user@example.com</span></div>
+        <a id="navLogout" class="btn btn-outline-light btn-sm" href="#">Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+</body>
+</html>

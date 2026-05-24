@@ -1,0 +1,46 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# Java
+*.class
+hs_err_pid*
+replay_pid*
+
+# IDE
+.idea/
+*.iml
+.vscode/*.code-workspace
+.vscode/.ropeproject/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.*
+
+# Spring Boot runtime
+*.pid
+*.seed
+*.pid.lock
+
+# Test and coverage outputs
+coverage/
+test-output/
+reports/
+
+# Upload storage (MVP local files)
+uploads/
+
+# Ollama local artifacts (if mounted)
+.ollama/
